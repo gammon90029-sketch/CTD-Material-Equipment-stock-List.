@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gammon CTD Material / Equipment List</title>
+<style>
+  :root {
+    --primary: #e84e1b;
+    --primary-hover: #c93d10;
+    --primary-light: #fff3ee;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --border: #e2e5ea;
+    --text: #1e293b;
+    --muted: #64748b;
+    --danger: #dc2626;
+    --success: #16a34a;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; padding: 20px; background: var(--bg); color: var(--text); }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; margin-bottom: 20px; background: var(--primary); color: #fff;
+    padding: 16px 24px; border-radius: 10px; box-shadow: 0 2px 6px rgba(232, 78, 27, 0.25);
+  }
+  .brand-area {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .logo-box {
+    background: #ffffff; padding: 6px 12px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  }
+  .logo-box img {
+    height: 44px; width: auto; display: block;
+  }
+  header h1 { margin: 0; font-size: 1.4rem; }
+  header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.92; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    cursor: pointer; border: none; border-radius: 6px; padding: 9px 14px;
+    font-size: 0.9rem; font-weight: 600; transition: background 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-light { background: #fff; color: var(--primary); }
+  .btn-light:hover { background: var(--primary-light); }
+  .btn-danger { background: #fee2e2; color: var(--danger); padding: 6px 10px; font-size: 0.8rem; }
+  .btn-danger:hover { background: #fecaca; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    border-top: 3px solid var(--primary);
+  }
+  .card h2 { margin: 0 0 14px; font-size: 1.05rem; color: var(--primary); }
+  .form-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px; align-items: end;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+  input[type="text"], input[type="number"], input[type="file"] {
+    padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px;
+    font-size: 0.92rem; width: 100%; background: #fff;
+  }
+  input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(232, 78, 27, 0.15); }
+  .toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 14px;
+  }
+  .search-box { max-width: 320px; width: 100%; }
+  .stats { font-size: 0.9rem; font-weight: 600; color: var(--primary); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 820px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: middle; }
+  th { background: var(--primary-light); font-size: 0.82rem; text-transform: uppercase; color: #9a3412; }
+  tr:hover td { background: #fffaf8; }
+  .photo-gallery {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 150px;
+  }
+  .thumb-wrap {
+    position: relative; width: 58px; height: 58px; flex-shrink: 0;
+  }
+  .thumb {
+    width: 58px; height: 58px; object-fit: cover; border-radius: 6px;
+    border: 1px solid var(--border); cursor: pointer; display: block;
+  }
+  .del-photo-btn {
+    position: absolute; top: -5px; right: -5px; width: 18px; height: 18px;
+    padding: 0; border-radius: 50%; background: var(--danger); color: #fff;
+    font-size: 11px; line-height: 18px; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .del-photo-btn:hover { background: #b91c1c; }
+  .add-photo-btn {
+    width: 58px; height: 58px; border-radius: 6px; border: 1px dashed var(--border);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-size: 0.72rem; font-weight: 600; color: var(--muted); text-align: center; cursor: pointer;
+    background: #fafafa;
+  }
+  .add-photo-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+  .qty-controls { display: inline-flex; align-items: center; gap: 6px; }
+  .qty-btn {
+    width: 28px; height: 28px; padding: 0; border-radius: 5px;
+    background: #ffedd5; color: #9a3412; font-weight: 700;
+  }
+  .qty-btn:hover { background: #fed7aa; }
+  .qty-input { width: 65px !important; text-align: center; padding: 5px !important; }
+  .empty { text-align: center; padding: 32px; color: var(--muted); }
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    align-items: center; justify-content: center; z-index: 1000; padding: 20px;
+  }
+  .modal.open { display: flex; }
+  .modal img { max-width: 90vw; max-height: 85vh; border-radius: 8px; background: #fff; }
+  @media print {
+    header .header-actions, .add-card, .toolbar .search-box, .col-action, .qty-btn, .add-photo-btn, .del-photo-btn { display: none !important; }
+    body { background: #fff; padding: 0; }
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { border: none; box-shadow: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand-area">
+      <div class="logo-box">
+        <img src="data:image/png;base64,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" alt="Gammon Construction Logo">
+      </div>
+      <div>
+        <h1>Gammon CTD Material / Equipment List</h1>
+        <p>Supports multiple photos per item &bull; Auto-saves locally in your browser &bull; Works offline</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-light" onclick="exportCSV()">Export CSV</button>
+      <button type="button" class="btn-light" onclick="backupJSON()">Backup JSON</button>
+      <button type="button" class="btn-light" onclick="document.getElementById('restoreInput').click()">Restore JSON</button>
+      <button type="button" class="btn-light" onclick="window.print()">Print / PDF</button>
+      <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="restoreJSON(event)">
+    </div>
+  </header>
+
+  <div class="card add-card">
+    <h2>Add Material / Equipment</h2>
+    <form id="stockForm" class="form-grid">
+      <div class="field">
+        <label for="itemName">Item *</label>
+        <input type="text" id="itemName" placeholder="e.g. Air Hose 10bar" required>
+      </div>
+      <div class="field">
+        <label for="itemNumber">Item Number</label>
+        <input type="text" id="itemNumber" placeholder="e.g. ITM-001">
+      </div>
+      <div class="field">
+        <label for="itemDesc">Description</label>
+        <input type="text" id="itemDesc" placeholder="Size, model, or location">
+      </div>
+      <div class="field">
+        <label for="itemQty">Quantity</label>
+        <input type="number" id="itemQty" value="1" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="itemPhotos">Photos (Select 1 or multiple)</label>
+        <input type="file" id="itemPhotos" accept="image/*" multiple>
+      </div>
+      <div class="field">
+        <button type="submit" class="btn-primary" style="width:100%">+ Add Item</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search item, number, or description..." oninput="renderTable()">
+      <div class="stats" id="statsDisplay">Items: 0 | Total Quantity: 0 | Total Photos: 0</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:50px">#</th>
+            <th>Item</th>
+            <th>Item Number</th>
+            <th>Description</th>
+            <th style="min-width:210px">Photos</th>
+            <th style="width:150px">Quantity</th>
+            <th class="col-action" style="width:85px">Action</th>
+          </tr>
+        </thead>
+        <tbody id="stockBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="photoModal" class="modal" onclick="this.classList.remove('open')">
+  <img id="modalImg" src="" alt="Full preview">
+</div>
+
+<input type="file" id="rowPhotoInput" accept="image/*" multiple style="display:none">
+
+<script>
+  const STORAGE_KEY = "gammon_ctd_material_equipment_v1";
+  let items = [];
+  let pendingPhotoIndex = null;
+
+  function normalizeItem(raw) {
+    let photos = [];
+    if (Array.isArray(raw.photos)) {
+      photos = raw.photos.filter(Boolean);
+    } else if (raw.photo) {
+      photos = [raw.photo];
+    }
+    return {
+      item: raw.item || "",
+      itemNumber: raw.itemNumber || "",
+      description: raw.description || "",
+      photos,
+      quantity: Math.max(0, parseInt(raw.quantity, 10) || 0)
+    };
+  }
+
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("goods_stock_taking_v1");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        items = Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
+      } else {
+        items = [
+          { item: "Sample Equipment", itemNumber: "CTD-001", description: "Edit or delete this sample entry", photos: [], quantity: 1 }
+        ];
+        saveData();
+      }
+    } catch (e) {
+      items = [];
+    }
+  }
+
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (e) {
+      alert("Browser storage is full. Please export a JSON/CSV backup or remove older photos.");
+    }
+  }
+
+  function compressImage(file, maxDim = 480, quality = 0.72) {
+    return new Promise((resolve) => {
+      if (!file) return resolve("");
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve("");
+        img.src = e.target.result;
+      };
+      reader.onerror = () => resolve("");
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function processFiles(fileList) {
+    const files = Array.from(fileList || []);
+    const results = await Promise.all(files.map(f => compressImage(f)));
+    return results.filter(Boolean);
+  }
+
+  document.getElementById("stockForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const item = document.getElementById("itemName").value.trim();
+    if (!item) return;
+    const itemNumber = document.getElementById("itemNumber").value.trim();
+    const description = document.getElementById("itemDesc").value.trim();
+    const quantity = Math.max(0, parseInt(document.getElementById("itemQty").value, 10) || 0);
+    const photos = await processFiles(document.getElementById("itemPhotos").files);
+
+    items.push({ item, itemNumber, description, photos, quantity });
+    saveData();
+    renderTable();
+
+    document.getElementById("stockForm").reset();
+    document.getElementById("itemQty").value = 1;
+    document.getElementById("itemName").focus();
+  });
+
+  function updateField(index, field, value) {
+    items[index][field] = value;
+    saveData();
+    updateStats();
+  }
+
+  function changeQty(index, delta) {
+    const next = Math.max(0, (parseInt(items[index].quantity, 10) || 0) + delta);
+    items[index].quantity = next;
+    saveData();
+    renderTable();
+  }
+
+  function setQty(index, val) {
+    items[index].quantity = Math.max(0, parseInt(val, 10) || 0);
+    saveData();
+    updateStats();
+  }
+
+  function deleteRow(index) {
+    if (!confirm("Delete this item?")) return;
+    items.splice(index, 1);
+    saveData();
+    renderTable();
+  }
+
+  function deleteSinglePhoto(itemIdx, photoIdx) {
+    if (!confirm("Remove this photo?")) return;
+    items[itemIdx].photos.splice(photoIdx, 1);
+    saveData();
+    renderTable();
+  }
+
+  function triggerRowPhoto(index) {
+    pendingPhotoIndex = index;
+    const input = document.getElementById("rowPhotoInput");
+    input.value = "";
+    input.click();
+  }
+
+  document.getElementById("rowPhotoInput").addEventListener("change", async (e) => {
+    const newPhotos = await processFiles(e.target.files);
+    if (newPhotos.length > 0 && pendingPhotoIndex !== null) {
+      items[pendingPhotoIndex].photos.push(...newPhotos);
+      saveData();
+      renderTable();
+    }
+    pendingPhotoIndex = null;
+  });
+
+  function previewPhoto(src) {
+    document.getElementById("modalImg").src = src;
+    document.getElementById("photoModal").classList.add("open");
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateStats() {
+    const totalQty = items.reduce((sum, row) => sum + (parseInt(row.quantity, 10) || 0), 0);
+    const totalPhotos = items.reduce((sum, row) => sum + (row.photos ? row.photos.length : 0), 0);
+    document.getElementById("statsDisplay").textContent = `Items: ${items.length} | Total Quantity: ${totalQty} | Total Photos: ${totalPhotos}`;
+  }
+
+  function renderTable() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const tbody = document.getElementById("stockBody");
+    tbody.innerHTML = "";
+
+    const filtered = items
+      .map((row, idx) => ({ row, idx }))
+      .filter(({ row }) =>
+        !q ||
+        (row.item && row.item.toLowerCase().includes(q)) ||
+        (row.itemNumber && row.itemNumber.toLowerCase().includes(q)) ||
+        (row.description && row.description.toLowerCase().includes(q))
+      );
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty">No items found. Add an item above.</td></tr>`;
+      updateStats();
+      return;
+    }
+
+    filtered.forEach(({ row, idx }, displayIdx) => {
+      const tr = document.createElement("tr");
+      const thumbsHtml = (row.photos || []).map((src, pIdx) => `
+        <div class="thumb-wrap">
+          <img src="${src}" class="thumb" title="Click to enlarge" onclick="previewPhoto('${src}')">
+          <button type="button" class="del-photo-btn" title="Remove photo" onclick="deleteSinglePhoto(${idx}, ${pIdx})">&times;</button>
+        </div>
+      `).join("");
+
+      const photoCellHtml = `
+        <div class="photo-gallery">
+          ${thumbsHtml}
+          <div class="add-photo-btn" title="Add one or more photos" onclick="triggerRowPhoto(${idx})">+ Add<br>Photo</div>
+        </div>
+      `;
+
+      tr.innerHTML = `
+        <td>${displayIdx + 1}</td>
+        <td><input type="text" value="${escapeHtml(row.item)}" onchange="updateField(${idx}, 'item', this.value)"></td>
+        <td><input type="text" value="${escapeHtml(row.itemNumber)}" onchange="updateField(${idx}, 'itemNumber', this.value)"></td>
+        <td><input type="text" value="${escapeHtml(row.description)}" onchange="updateField(${idx}, 'description', this.value)"></td>
+        <td>${photoCellHtml}</td>
+        <td>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <input type="number" class="qty-input" min="0" value="${row.quantity}" onchange="setQty(${idx}, this.value)">
+            <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </td>
+        <td class="col-action">
+          <button type="button" class="btn-danger" onclick="deleteRow(${idx})">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    updateStats();
+  }
+
+  function exportCSV() {
+    const headers = ["No.", "Item", "Item Number", "Description", "Photo Count", "Quantity"];
+    const rows = items.map((r, i) => [
+      i + 1,
+      `"${String(r.item || "").replace(/"/g, '""')}"`,
+      `"${String(r.itemNumber || "").replace(/"/g, '""')}"`,
+      `"${String(r.description || "").replace(/"/g, '""')}"`,
+      r.photos ? r.photos.length : 0,
+      r.quantity
+    ]);
+    const csv = "\uFEFF" + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+    downloadFile(csv, "gammon_ctd_material_equipment_list.csv", "text/csv;charset=utf-8;");
+  }
+
+  function backupJSON() {
+    downloadFile(JSON.stringify(items, null, 2), "gammon_ctd_material_equipment_backup.json", "application/json");
+  }
+
+  function restoreJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (Array.isArray(parsed)) {
+          items = parsed.map(normalizeItem);
+          saveData();
+          renderTable();
+        }
+      } catch (err) {
+        alert("Invalid backup file.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function downloadFile(content, filename, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  loadData();
+  renderTable();
+</script>
+</body>
+</html>
